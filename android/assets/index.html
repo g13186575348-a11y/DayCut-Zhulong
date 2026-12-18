@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DayCut·烛龙 v3.2.1</title><style>
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+body{margin:0;background:#101116;color:#f4f1ea;font-family:sans-serif;padding:18px}
+h1{font-size:24px;margin:4px 0}.sub{color:#aaa;margin-bottom:16px}
+.card{background:#1b1c23;border:1px solid #ffffff22;border-radius:18px;padding:16px;margin:14px 0}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px}
+button{border:0;border-radius:999px;padding:13px 20px;font-size:16px;background:#ffb35c;color:#241300;font-weight:700}
+button.ghost{background:#ffffff18;color:#fff}input{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#111;color:#fff;font-size:16px}
+label{display:block;color:#bbb;margin:12px 0 6px}.row{display:flex;gap:10px;flex-wrap:wrap}.track{height:54px;background:linear-gradient(90deg,#8a4b16,#ffb35c);border-radius:12px;display:flex;align-items:center;padding:0 14px;color:#241300;font-weight:700;overflow:hidden;white-space:nowrap}
+#status{white-space:pre-wrap;color:#ffd9a8;line-height:1.5}
+</style></head><body>
+<h1>DayCut·烛龙 <small>v3.2.1</small></h1><div class="sub">安卓本地剪辑：导入 → 上轨 → 预览 → 字幕 → 导出</div>
+<div class="card"><div class="row"><button onclick="DayCut.pick()">导入视频</button>
+<button class="ghost" onclick="toggle()">播放 / 暂停</button></div>
+<p id="name">尚未导入</p><video id="pv" controls playsinline></video></div>
+<div class="card"><label>时间线 V1</label><div class="track" id="clip">空轨，导入后自动上轨</div>
+<label>裁剪开始（秒）</label><input id="start" type="number" min="0" step="0.1" value="0">
+<label>裁剪结束（秒，0=到结尾）</label><input id="end" type="number" min="0" step="0.1" value="0"></div>
+<div class="card"><label>字幕文字</label><input id="sub" value="烛龙字幕">
+<label>字幕开始 / 结束（秒）</label><div class="row"><input id="ss" type="number" value="0" step="0.1" style="flex:1"><input id="se" type="number" value="2" step="0.1" style="flex:1"></div></div>
+<div class="card"><button onclick="exp()">导出到相册</button><p id="status">导出为本机无损裁剪 MP4 + 同名字幕 SRT；烧录字幕与多轨合成请用桌面版。</p></div>
+<script>
+let ready=false;
+function setMedia(name,url,dur){ready=true;document.getElementById('name').textContent=name+' · '+dur.toFixed(1)+'s';
+document.getElementById('clip').textContent='V1  '+name;const v=document.getElementById('pv');v.src=url;v.load()}
+function toggle(){const v=document.getElementById('pv');if(v.paused)v.play();else v.pause()}
+function exp(){if(!ready){status('先导入视频');return}
+DayCut.exportClip(+start.value,+end.value,sub.value,+ss.value,+se.value)}
+function status(s){document.getElementById('status').textContent=s}
+</script></body></html>
